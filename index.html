@@ -1,25 +1,37 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdul Alif - Personal Bio</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <img src="https://via.placeholder.com/100" alt="Abdul Alif" class="profile-img">
-            <h1>Abdul Alif</h1>
-            <p>Communication Student | Content Creator</p>
-        </header>
+// File: app/page.tsx
+import Image from 'next/image';
 
-        <div class="links">
-            <a href="https://instagram.com/usernamekamu" target="_blank" class="link-card">Instagram</a>
-            <a href="https://linkedin.com/in/usernamekamu" target="_blank" class="link-card">LinkedIn</a>
-            <a href="#" class="link-card">My Portfolio (Sharia Finance Video)</a>
-            <a href="#" class="link-card">Thesis Research: KPID Sulsel</a>
+export default function Home() {
+  const links = [
+    { name: 'Portfolio', url: '#', icon: '🚀' },
+    { name: 'GitHub', url: 'https://github.com/username', icon: '💻' },
+    { name: 'Instagram', url: 'https://instagram.com/username', icon: '📸' },
+  ];
+
+  return (
+    <main className="min-h-screen bg-zinc-950 text-zinc-200 flex flex-col items-center py-20 px-6">
+      {/* Profil Section */}
+      <div className="flex flex-col items-center mb-10">
+        <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-zinc-700 mb-4">
+          <img src="/avatar.jpg" alt="Profile" className="object-cover" />
         </div>
-    </div>
-</body>
-</html>
+        <h1 className="text-2xl font-bold">Nama Anda</h1>
+        <p className="text-zinc-400">Software Engineer | Tech Enthusiast</p>
+      </div>
+
+      {/* Links Section */}
+      <div className="w-full max-w-md space-y-4">
+        {links.map((link) => (
+          <a
+            key={link.name}
+            href={link.url}
+            className="flex items-center justify-between p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:bg-zinc-800 hover:scale-[1.02] transition-all"
+          >
+            <span className="font-medium">{link.name}</span>
+            <span>{link.icon}</span>
+          </a>
+        ))}
+      </div>
+    </main>
+  );
+}
